@@ -8,7 +8,7 @@ import ProfileCard from './components/ProfileCard'
 import Lightning from './components/Lightning'
 
 const fadeEase = [0.25, 0.1, 0.25, 1] as const
-const heroAvatarSrc = './assets/jimmy-hero-avatar-cutout-v2.png'
+const heroAvatarSrc = './assets/jimmy-hero-avatar-cutout-v2.webp'
 
 const contactDetails = {
   region: '浙江杭州',
@@ -869,9 +869,9 @@ function ProjectCardBody({ project, index }: { project: Project; index: number }
             </div>
           </div>
 
-          <div className="grid min-h-[616px] grid-rows-[0.46fr_0.54fr] gap-4 rounded-[40px] border border-white/20 bg-[#111] p-4 sm:rounded-[50px] sm:p-5 md:rounded-[60px]">
+          <div className="grid min-h-[616px] grid-rows-[300px_minmax(0,1fr)] gap-4 rounded-[40px] border border-white/20 bg-[#111] p-4 sm:rounded-[50px] sm:p-5 md:rounded-[60px]">
             <div className="relative overflow-hidden rounded-[30px] border border-white/20 bg-[#090909] sm:rounded-[40px]">
-              <img className="h-full w-full object-cover brightness-[.72] saturate-[.82] contrast-[1.08]" src={`${import.meta.env.BASE_URL}images/project-01-content-matrix.png`} alt="招商内容账号矩阵与直播间" loading="lazy" />
+              <img className="h-full w-full object-cover brightness-[.72] saturate-[.82] contrast-[1.08]" src={`${import.meta.env.BASE_URL}images/project-01-content-matrix.webp`} alt="招商内容账号矩阵与直播间" loading="lazy" decoding="async" />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/85 to-transparent px-5 pb-5 pt-14">
                 <p className="text-xs font-medium leading-relaxed text-[#D7E2EA] sm:text-sm">建立内容账号矩阵，打造招商销售获客直播间；打造公域心智体系，一年共计产出 300 余条素材，24h 持续向公众宣传项目优势，提升用户认知</p>
               </div>
@@ -1028,11 +1028,11 @@ function ProjectCardBody({ project, index }: { project: Project; index: number }
         <div className="grid gap-4 md:grid-cols-[0.46fr_0.54fr]">
           <div className="grid gap-4">
             <div className="relative h-[clamp(180px,18vw,250px)] overflow-hidden rounded-[40px] border border-white/20 sm:rounded-[50px] md:rounded-[60px]">
-              <img className="h-full w-full object-cover object-top brightness-[.72] saturate-[.72] contrast-[1.08]" src={`${import.meta.env.BASE_URL}images/project-04-ai-calls.png`} alt="AI 外呼任务数据面板" loading="lazy" />
+              <img className="h-full w-full object-cover object-top brightness-[.72] saturate-[.72] contrast-[1.08]" src={`${import.meta.env.BASE_URL}images/project-04-ai-calls.webp`} alt="AI 外呼任务数据面板" loading="lazy" decoding="async" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15" />
             </div>
             <div className="relative min-h-[350px] overflow-hidden rounded-[40px] border border-white/20 sm:rounded-[50px] md:rounded-[60px]">
-              <img className="absolute inset-0 h-full w-full object-cover brightness-[.7] saturate-[.72]" src={`${import.meta.env.BASE_URL}images/project-04-landscape.png`} alt="山谷与森林景观" loading="lazy" />
+              <img className="absolute inset-0 h-full w-full object-cover brightness-[.7] saturate-[.72]" src={`${import.meta.env.BASE_URL}images/project-04-landscape.webp`} alt="山谷与森林景观" loading="lazy" decoding="async" />
               <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/68 to-black/28" />
               <div className="relative flex min-h-[350px] flex-col justify-center px-7 py-5 text-[#D7E2EA] sm:px-9">
                 {[
@@ -1051,7 +1051,7 @@ function ProjectCardBody({ project, index }: { project: Project; index: number }
 
           <div className="grid min-h-[720px] grid-rows-[300px_auto] gap-4 rounded-[40px] border border-white/20 bg-[#111] p-4 sm:rounded-[50px] sm:p-5 md:rounded-[60px]">
             <div className="relative overflow-hidden rounded-[30px] border border-white/20 bg-[#090909] sm:rounded-[40px]">
-              <img className="h-full w-full object-cover object-top brightness-[.52] saturate-[.55] contrast-[1.12]" src={`${import.meta.env.BASE_URL}images/project-04-automation-dashboard.png`} alt="自动化销售数据看板" loading="lazy" />
+              <img className="h-full w-full object-cover object-top brightness-[.52] saturate-[.55] contrast-[1.12]" src={`${import.meta.env.BASE_URL}images/project-04-automation-dashboard.webp`} alt="自动化销售数据看板" loading="lazy" decoding="async" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/15" />
               <span className="absolute bottom-4 left-5 text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">Automation Dashboard</span>
             </div>
