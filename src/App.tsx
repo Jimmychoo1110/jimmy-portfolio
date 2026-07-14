@@ -56,29 +56,14 @@ const timeline = [
   ['2019.04 - 2021.08', '潘哒教育科技有限公司', '区域销售总监 / 课程顾问'],
 ]
 
-const marqueeImages = [
-  'https://motionsites.ai/assets/hero-space-voyage-preview-eECLH3Yc.gif',
-  'https://motionsites.ai/assets/hero-codenest-preview-Cgppc2qV.gif',
-  'https://motionsites.ai/assets/hero-vex-ventures-preview-BczMFIiw.gif',
-  'https://motionsites.ai/assets/hero-stellar-ai-v2-preview-DjvxjG3C.gif',
-  'https://motionsites.ai/assets/hero-asme-preview-B_nGDnTP.gif',
-  'https://motionsites.ai/assets/hero-transform-data-preview-Cx5OU29N.gif',
-  'https://motionsites.ai/assets/hero-vitara-preview-Cjz2QYyU.gif',
-  'https://motionsites.ai/assets/hero-terra-preview-BFjrCr7T.gif',
-  'https://motionsites.ai/assets/hero-skyelite-preview-DHaZIgUv.gif',
-  'https://motionsites.ai/assets/hero-aethera-preview-DknSlcTa.gif',
-  'https://motionsites.ai/assets/hero-designpro-preview-D8c5_een.gif',
-  'https://motionsites.ai/assets/hero-stellar-ai-preview-D3HL6bw1.gif',
-  'https://motionsites.ai/assets/hero-xportfolio-preview-D4A8maiC.gif',
-  'https://motionsites.ai/assets/hero-orbit-web3-preview-BXt4OttD.gif',
-  'https://motionsites.ai/assets/hero-nexora-preview-cx5HmUgo.gif',
-  'https://motionsites.ai/assets/hero-evr-ventures-preview-DZxeVFEX.gif',
-  'https://motionsites.ai/assets/hero-planet-orbit-preview-DWAP8Z1P.gif',
-  'https://motionsites.ai/assets/hero-new-era-preview-CocuDUm9.gif',
-  'https://motionsites.ai/assets/hero-wealth-preview-B70idl_u.gif',
-  'https://motionsites.ai/assets/hero-luminex-preview-CxOP7ce6.gif',
-  'https://motionsites.ai/assets/hero-celestia-preview-0yO3jXO8.gif',
-]
+const marqueeAsset = (filename: string) => `${import.meta.env.BASE_URL}media/marquee/${filename}`
+const marqueeItems = Array.from({ length: 8 }, (_, index) => {
+  const id = String(index + 1).padStart(2, '0')
+  return {
+    video: marqueeAsset(`marquee-${id}.mp4`),
+    poster: marqueeAsset(`marquee-${id}.webp`),
+  }
+})
 
 const projectAsset = (filename: string) => `${import.meta.env.BASE_URL}images/projects/${filename}`
 
@@ -123,9 +108,9 @@ const projects = [
     summary: '组织电销团队搭建 AI 话术框架，训练外呼模型，跑通可成熟应用于业务的 AI 外呼流程。',
     impact: ['带店加盟 98 家', '业绩占比 63%', '激活 70000+ 线索'],
     images: [
-      'https://motionsites.ai/assets/hero-transform-data-preview-Cx5OU29N.gif',
-      'https://motionsites.ai/assets/hero-stellar-ai-v2-preview-DjvxjG3C.gif',
-      'https://motionsites.ai/assets/hero-codenest-preview-Cgppc2qV.gif',
+      `${import.meta.env.BASE_URL}images/project-04-ai-calls.webp`,
+      `${import.meta.env.BASE_URL}images/project-04-landscape.webp`,
+      `${import.meta.env.BASE_URL}images/project-04-automation-dashboard.webp`,
     ],
   },
 ]
@@ -679,40 +664,73 @@ function HeroSection() {
 function MarqueeSection() {
   const sectionRef = useRef<HTMLElement | null>(null)
   const [offset, setOffset] = useState(0)
-  const rowOne = marqueeImages.slice(0, 11)
-  const rowTwo = marqueeImages.slice(11)
+  const [active, setActive] = useState(false)
+  const rowOne = marqueeItems.slice(0, 4)
+  const rowTwo = marqueeItems.slice(4)
 
   useEffect(() => {
+    const node = sectionRef.current
+    if (!node) return
+    const observer = new IntersectionObserver(([entry]) => setActive(entry.isIntersecting), {
+      rootMargin: '120px',
+      threshold: 0.02,
+    })
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    let frame = 0
     const handleScroll = () => {
-      const node = sectionRef.current
-      if (!node) return
-      setOffset((window.scrollY - node.offsetTop + window.innerHeight) * 0.3)
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const node = sectionRef.current
+        if (!node) return
+        setOffset((window.scrollY - node.offsetTop + window.innerHeight) * 0.3)
+      })
     }
 
     handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     window.addEventListener('resize', handleScroll)
     return () => {
+      cancelAnimationFrame(frame)
       window.removeEventListener('scroll', handleScroll)
       window.removeEventListener('resize', handleScroll)
     }
   }, [])
 
-  const renderRow = (images: string[], reverse = false) => (
+  const renderRow = (items: typeof marqueeItems, reverse = false) => (
     <div
       className="flex w-max gap-3 will-change-transform"
       style={{ transform: `translateX(${reverse ? -(offset - 200) : offset - 200}px)` }}
     >
       {Array.from({ length: 3 }).flatMap((_, repeatIndex) =>
-        images.map((src, index) => (
-          <img
-            className="h-[190px] w-[300px] rounded-2xl object-cover sm:h-[230px] sm:w-[360px] lg:h-[270px] lg:w-[420px]"
-            src={src}
-            alt=""
-            loading="lazy"
-            key={`${repeatIndex}-${index}-${src}`}
-          />
-        )),
+        items.map((item, index) => {
+          const className = 'h-[190px] w-[300px] rounded-2xl object-cover sm:h-[230px] sm:w-[360px] lg:h-[270px] lg:w-[420px]'
+          return repeatIndex === 1 ? (
+            <video
+              className={className}
+              src={active ? item.video : undefined}
+              poster={item.poster}
+              autoPlay={active}
+              loop
+              muted
+              playsInline
+              preload="none"
+              key={`${repeatIndex}-${index}-${item.video}`}
+            />
+          ) : (
+            <img
+              className={className}
+              src={item.poster}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              key={`${repeatIndex}-${index}-${item.poster}`}
+            />
+          )
+        }),
       )}
     </div>
   )
